@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-petstore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-petstore}
+      POSTGRES_DB: ${POSTGRES_DB:-petstore}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-petstore}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-petstore}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-petstore}
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data: {}

@@ -1,0 +1,4 @@
+com\aquino\petstore\model\Pet.class
+com\aquino\petstore\repository\PetRepository.class
+com\aquino\petstore\PetstoreApplication.class
+com\aquino\petstore\model\PetType.class
